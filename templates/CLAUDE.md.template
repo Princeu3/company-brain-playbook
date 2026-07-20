@@ -1,0 +1,36 @@
+# {Project name}
+
+{One paragraph: what this system is, the stack, where it deploys.}
+
+- Design truth: design/BLUEPRINT.md (read-only in build sessions; flag contradictions, don't improvise)
+- Build order: design/EXECUTION.md + the active execution/M*.md plan file
+- Session state: execution/HANDOFF.md (read first, rewrite at session end)
+
+## Session protocol
+- One playbook task per session. End with the handoff ritual, then clear.
+- Plan mode first for flagged tasks or anything touching more than 2 files.
+- Two failed corrections: clear, write the lesson down, re-prompt fresh.
+- Update plan-file checkboxes with evidence (command + output). Claimed-done is not done.
+
+## Commands
+- Dev: {make dev}
+- Tests: {make test} | fast eval: {make eval-fast}
+- Migrations: {make migrate} (never edit applied migrations)
+- Lint/format: {make check} — must pass before commit
+
+## Conventions
+{5–10 lines max. Language versions, layout rules, the load-bearing invariants.
+Examples of the genre:
+- All calls to {external system} go through {wrapper module}; never import the SDK elsewhere
+- {Critical dependency} is PINNED at {version}; upgrade only in a dedicated session
+- Models and API endpoints come from env, never hardcoded
+- Raw source text is truth; derived artifacts are rebuildable}
+
+## Gotchas
+<!-- One line each. Every repeated agent mistake earns a line. Prune anything that
+     wouldn't cause a mistake by its absence. This section is the compounding asset. -->
+
+## Verification policy
+- Every task ends by running its "done means" check and showing output
+- Fetch current docs before writing code against: {list your fast-moving dependencies}
+- {Domain-specific gates, e.g.: retrieval-touching changes run the eval lane before PR}
